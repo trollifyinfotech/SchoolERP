@@ -1,0 +1,17 @@
+project_id = "school-admit-card-maker"
+
+# Razorpay cannot send a Supabase JWT, so the webhook function is public; it authenticates every
+# request with the HMAC-SHA256 signature of the raw body instead.
+[functions.razorpay-webhook]
+verify_jwt = false
+
+# Every function validates the caller's Supabase login token itself (requireUser / requireSuperAdmin),
+# so the platform-level JWT check is switched off to avoid CORS pre-flight failures ("Failed to send a request to the Edge Function").
+[functions.create-order]
+verify_jwt = false
+[functions.verify-payment]
+verify_jwt = false
+[functions.admin-razorpay]
+verify_jwt = false
+[functions.admin-delete-school]
+verify_jwt = false

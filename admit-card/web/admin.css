@@ -1,0 +1,9 @@
+.btn.sm.block{margin-top:6px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-bottom:12px}.filters>div{min-width:140px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:12px}.kpi b{display:block;font-size:22px}.kpi span{font-size:12px;color:#6b7280}
+.bars{display:flex;align-items:flex-end;gap:3px;height:120px;background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:10px}.bars i{flex:1;background:#1e3a8a;min-height:2px;border-radius:2px 2px 0 0}
+.pager{display:flex;gap:8px;align-items:center;margin-top:10px}
+.sbtn{margin-right:4px}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:12px;word-break:break-all}
+#authRoot input{width:100%}

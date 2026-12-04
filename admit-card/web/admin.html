@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Super Admin – School Admit Card Maker</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="admin.css">
+<script src="lib/xlsx.full.min.js" onerror="window.__xlsxLocalMissing=true"></script>
+</head><body>
+<div id="app" style="display:none">
+  <aside id="sidebar"><div class="brand"><div class="brand-logo" style="font-weight:700">SA</div><div><strong>Super Admin</strong><br><span>Admit Card SaaS</span></div></div>
+    <nav id="nav"></nav><div class="side-foot"><div id="me" class="small"></div><button class="btn sm block" id="out">Sign out</button></div></aside>
+  <div id="main"><header id="topbar"><h1 id="pageTitle">Dashboard</h1></header><main id="page"></main></div>
+</div>
+<div id="modalRoot"></div><div id="toasts"></div>
+<script src="config.js"></script>
+<script>if (window.APP_CONFIG && APP_CONFIG.SUPABASE_URL) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>');</script>
+<script src="admin.js"></script>
+</body></html>

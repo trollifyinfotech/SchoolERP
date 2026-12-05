@@ -204,12 +204,12 @@ const entActive = e => e.status === 'active' && new Date(e.expires_at) > new Dat
 /* ---------------------------------------------------------- AUTH UI */
 function authShell(html) {
   let r = $('#authRoot'); if (!r) { r = document.createElement('div'); r.id = 'authRoot'; document.body.appendChild(r); }
-  r.innerHTML = `<div class="auth-card">${html}</div>`; document.body.classList.add('auth-open'); return r;
+  r.innerHTML = `<div class="auth-card split"><div class="auth-form">${html}</div><div class="auth-art"><p>Admit cards, ready in minutes.<small>Design, generate and print — for every class and exam.</small></p></div></div>`; document.body.classList.add('auth-open'); return r;
 }
 function authClose() { const r = $('#authRoot'); if (r) r.remove(); document.body.classList.remove('auth-open'); }
 const field = (label, name, type = 'text', extra = '') => `<label class="f">${label}</label><input name="${name}" type="${type}" ${extra}>`;
 function loginView(msg = '', kind = 'err') {
-  const r = authShell(`<h2>School Admit Card Maker</h2><p class="muted">Sign in to your school account</p>
+  const r = authShell(`<h2>Hello Again!</h2><p class="muted">Sign in to your school account</p>
     ${msg ? `<div class="hint ${kind === 'ok' ? '' : 'warn'}">${esc(msg)}</div>` : ''}
     <form id="fLogin">${field('Email', 'email', 'email', 'required autocomplete="username"')}${field('Password', 'password', 'password', 'required autocomplete="current-password"')}
     <button class="btn primary block" type="submit">Sign in</button></form>
@@ -406,7 +406,7 @@ async function pay() {
       const rz = new window.Razorpay({
         key: o.key_id, amount: o.amount, currency: o.currency, order_id: o.order_id, name: school.name || 'School Admit Card Maker',
         description: `${o.quote.examination_name} ${o.quote.session} – ${o.quote.classes.join(', ')}`,
-        prefill: { email: SESSION.user.email, contact: PROFILE.mobile || '' }, theme: { color: '#1e3a8a' },
+        prefill: { email: SESSION.user.email, contact: PROFILE.mobile || '' }, theme: { color: '#f7931e' },
         modal: { ondismiss: () => reject(new Error('Payment window closed. You have not been charged unless the bank debited you – if so, it will unlock automatically within a few minutes.')) },
         handler: async resp => {
           // the browser callback is NOT proof of payment – the server verifies signature + re-fetches payment from Razorpay

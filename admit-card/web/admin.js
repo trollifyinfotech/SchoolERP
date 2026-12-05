@@ -33,9 +33,9 @@ async function exportXLSX(rows, name) {
 }
 
 /* ---------- auth ---------- */
-function authCard(html) { let r = $('#authRoot'); if (!r) { r = document.createElement('div'); r.id = 'authRoot'; document.body.appendChild(r); } r.innerHTML = `<div class="auth-card">${html}</div>`; return r; }
+function authCard(html) { let r = $('#authRoot'); if (!r) { r = document.createElement('div'); r.id = 'authRoot'; document.body.appendChild(r); } r.innerHTML = `<div class="auth-card split"><div class="auth-form">${html}</div><div class="auth-art"><p>Admit cards, ready in minutes.<small>Design, generate and print — for every class and exam.</small></p></div></div>`; return r; }
 function login(msg) {
-  const r = authCard(`<h2>Super Admin</h2><p class="muted">Sign in with your administrator account</p>${msg ? `<div class="hint warn">${esc(msg)}</div>` : ''}<form><label class="f">Email</label><input name="e" type="email" required><label class="f">Password</label><input name="p" type="password" required><button class="btn primary block" type="submit">Sign in</button></form>`);
+  const r = authCard(`<h2>Hello Again!</h2><p class="muted">Sign in with your administrator account</p>${msg ? `<div class="hint warn">${esc(msg)}</div>` : ''}<form><label class="f">Email</label><input name="e" type="email" required><label class="f">Password</label><input name="p" type="password" required><button class="btn primary block" type="submit">Sign in</button></form>`);
   return new Promise(res => { $('form', r).onsubmit = async ev => { ev.preventDefault(); const f = ev.target; const { error } = await sb.auth.signInWithPassword({ email: f.e.value.trim(), password: f.p.value }); if (error) return res(login('Invalid email or password.')); res(); }; });
 }
 
